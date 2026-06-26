@@ -1,0 +1,490 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#1D9E75;--gd:#085041;--gl:#E1F5EE;--glm:#9FE1CB;--red:#E24B4A;--amber:#EF9F27;--blue:#378ADD}
+body{font-family:var(--font-sans);background:var(--color-background-tertiary);color:var(--color-text-primary);font-size:13px;line-height:1.5}
+.app{display:flex;height:800px;overflow:hidden;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg)}
+.sidebar{width:210px;background:#085041;color:#fff;display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.logo-wrap{padding:14px 12px 12px;border-bottom:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:9px}
+.logo-text{font-size:12px;font-weight:500;color:#9FE1CB;line-height:1.35}
+.logo-sub{font-size:10px;color:rgba(255,255,255,.4)}
+.nav-sep{padding:10px 12px 3px;font-size:9px;color:rgba(255,255,255,.38);font-weight:500;text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+.ni{display:flex;align-items:center;gap:8px;padding:7px 12px;cursor:pointer;font-size:12px;color:rgba(255,255,255,.78);border-left:2px solid transparent;transition:all .12s;position:relative}
+.ni:hover{background:rgba(255,255,255,.08);color:#fff}
+.ni.act{background:rgba(255,255,255,.13);color:#fff;border-left-color:#9FE1CB}
+.ni i{font-size:15px;flex-shrink:0}
+.nbadge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;border-radius:9px;padding:1px 5px;font-weight:500}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 18px;height:48px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.tb-title{font-size:14px;font-weight:500}
+.tb-bc{font-size:11px;color:var(--color-text-secondary)}
+.tb-bc span{color:var(--g)}
+.tb-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.search-wrap{display:flex;align-items:center;gap:7px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:5px 10px;width:220px}
+.search-wrap input{border:none;background:transparent;font-size:12px;color:var(--color-text-primary);width:100%;font-family:var(--font-sans);outline:none}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:10px;font-size:10px;font-weight:500}
+.chip-green{background:var(--gl);color:#0F6E56}
+.chip-red{background:#FCEBEB;color:#A32D2D}
+.avt{width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.content{flex:1;overflow-y:auto;padding:16px 18px}
+.pg{display:none}.pg.act{display:block}
+.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:9px;font-size:10px;font-weight:500}
+.b-red{background:#FCEBEB;color:#A32D2D}
+.b-amber{background:#FAEEDA;color:#854F0B}
+.b-green{background:#EAF3DE;color:#3B6D11}
+.b-blue{background:#E6F1FB;color:#185FA5}
+.b-gray{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary)}
+.b-teal{background:#E1F5EE;color:#0F6E56}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}
+.kcard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:11px 13px}
+.klbl{font-size:10px;color:var(--color-text-secondary);font-weight:500;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.kval{font-size:22px;font-weight:500;line-height:1}
+.ksub{font-size:10px;color:var(--color-text-secondary);margin-top:3px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.ch{padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between}
+.ct{font-size:12px;font-weight:500}
+.cb{padding:14px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:7px 10px;font-size:10px;font-weight:500;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+td{padding:8px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary)}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:7px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);cursor:pointer;font-size:11px;color:var(--color-text-primary);font-family:var(--font-sans)}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-p{background:var(--g);border-color:var(--g);color:#fff}
+.btn-p:hover{background:#0F6E56}
+.btn-xs{padding:3px 9px;font-size:10px;border-radius:5px}
+.filters{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.fsel{padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:7px;font-size:11px;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary);cursor:pointer}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+.dot-r{background:var(--red)}.dot-a{background:var(--amber)}.dot-g{background:var(--g)}
+.pbar-wrap{margin-bottom:8px}
+.pbar-lbl{display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px}
+.pbar-t{height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.pbar-f{height:100%;border-radius:3px}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.stat-row:last-child{border-bottom:none}
+.alert-bar{background:#FCEBEB;border:0.5px solid #F7C1C1;border-radius:8px;padding:9px 12px;display:flex;gap:9px;margin-bottom:12px;align-items:flex-start}
+.alert-bar i{color:var(--red);font-size:16px;flex-shrink:0;margin-top:1px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fg{display:flex;flex-direction:column;gap:3px}
+.fg label{font-size:10px;font-weight:500;color:var(--color-text-secondary)}
+.fg input,.fg select,.fg textarea{font-family:var(--font-sans);font-size:12px}
+.fg textarea{resize:vertical;min-height:60px}
+.fsec{font-size:11px;font-weight:500;color:var(--g);grid-column:1/-1;margin:10px 0 4px;padding-bottom:5px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.role-badge{padding:2px 7px;border-radius:5px;font-size:10px;font-weight:500}
+.rb-ceo{background:#EEEDFE;color:#3C3489}
+.rb-pm{background:#FAEEDA;color:#854F0B}
+.rb-po{background:#E6F1FB;color:#185FA5}
+.rb-fw{background:var(--gl);color:#0F6E56}
+.timeline{list-style:none;padding-left:16px;position:relative}
+.timeline::before{content:'';position:absolute;left:5px;top:4px;bottom:4px;width:1px;background:var(--color-border-tertiary)}
+.tli{position:relative;padding:0 0 12px 16px;font-size:12px}
+.tli::before{content:'';position:absolute;left:-11px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--g);border:2px solid var(--color-background-primary)}
+.tld{font-size:10px;color:var(--color-text-secondary);margin-bottom:1px}
+</style>
+
+<h2 class="sr-only">Aroehan MNCH web admin portal with dashboard, ANC module, children, analytics, reports, user management, and audit logs</h2>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="logo-wrap">
+      <div style="width:36px;height:36px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:500;color:var(--gd)">ARO</div>
+      <div><div class="logo-text">Aroehan MNCH</div><div class="logo-sub">Admin Portal v2.1</div></div>
+    </div>
+    <div class="nav-sep">Overview</div>
+    <div class="ni act" onclick="sp('dash',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Dashboard</div>
+    <div class="ni" onclick="sp('analytics',this)"><i class="ti ti-chart-line" aria-hidden="true"></i>Analytics</div>
+    <div class="nav-sep">Beneficiaries</div>
+    <div class="ni" onclick="sp('anc',this)"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i>Pregnant women<span class="nbadge">47</span></div>
+    <div class="ni" onclick="sp('newborn',this)"><i class="ti ti-baby-carriage" aria-hidden="true"></i>Newborns</div>
+    <div class="ni" onclick="sp('children',this)"><i class="ti ti-user-heart" aria-hidden="true"></i>Children 0–6y</div>
+    <div class="nav-sep">Field operations</div>
+    <div class="ni" onclick="sp('visits',this)"><i class="ti ti-calendar-check" aria-hidden="true"></i>Scheduled visits<span class="nbadge">8</span></div>
+    <div class="ni" onclick="sp('workers',this)"><i class="ti ti-walk" aria-hidden="true"></i>Field workers</div>
+    <div class="nav-sep">Management</div>
+    <div class="ni" onclick="sp('reports',this)"><i class="ti ti-report-analytics" aria-hidden="true"></i>Reports & exports</div>
+    <div class="ni" onclick="sp('users',this)"><i class="ti ti-users" aria-hidden="true"></i>User management</div>
+    <div class="ni" onclick="sp('villages',this)"><i class="ti ti-map-pin" aria-hidden="true"></i>Village mapping</div>
+    <div class="nav-sep">System</div>
+    <div class="ni" onclick="sp('audit',this)"><i class="ti ti-shield-check" aria-hidden="true"></i>Audit logs</div>
+    <div class="ni" onclick="sp('settings',this)"><i class="ti ti-settings" aria-hidden="true"></i>Settings</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div><div class="tb-title" id="ptitle">Dashboard</div><div class="tb-bc">Home <span id="pbc">/ Dashboard</span></div></div>
+      <div class="tb-right">
+        <div class="search-wrap"><i class="ti ti-search" style="color:var(--color-text-secondary);font-size:14px" aria-hidden="true"></i><input placeholder="Search beneficiaries, villages…"></div>
+        <div class="chip chip-green"><i class="ti ti-refresh" style="font-size:11px"></i>Synced 3m ago</div>
+        <div class="chip chip-red"><i class="ti ti-alert-triangle" style="font-size:11px"></i>47 alerts</div>
+        <div class="avt" title="CEO / Admin">SK</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="pg act" id="pg-dash">
+        <div class="kgrid">
+          <div class="kcard"><div class="klbl">Pregnant women</div><div class="kval" style="color:var(--g)">342</div><div class="ksub">↑ 18 this month</div></div>
+          <div class="kcard"><div class="klbl">High-risk</div><div class="kval" style="color:var(--red)">47</div><div class="ksub">13.7% of total</div></div>
+          <div class="kcard"><div class="klbl">Children 0–6y</div><div class="kval" style="color:var(--g)">5,841</div><div class="ksub">↑ 124 this month</div></div>
+          <div class="kcard"><div class="klbl">SAM cases</div><div class="kval" style="color:var(--red)">128</div><div class="ksub">2.2% prevalence</div></div>
+          <div class="kcard"><div class="klbl">Lactating women</div><div class="kval">289</div><div class="ksub">EBF 71%</div></div>
+          <div class="kcard"><div class="klbl">Low birth wt</div><div class="kval" style="color:var(--amber)">34</div><div class="ksub">Last 30 days</div></div>
+          <div class="kcard"><div class="klbl">Visits today</div><div class="kval" style="color:var(--g)">62</div><div class="ksub">8 pending</div></div>
+          <div class="kcard"><div class="klbl">Field workers</div><div class="kval">28</div><div class="ksub">24 active</div></div>
+        </div>
+        <div class="g2">
+          <div class="card"><div class="ch"><span class="ct">Nutritional status — children 0–5y</span><span class="badge b-gray">Jun 2026</span></div>
+            <div class="cb">
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:11px">
+                <span style="display:flex;align-items:center;gap:3px"><span style="width:9px;height:9px;border-radius:2px;background:#639922;display:inline-block"></span>Normal 72%</span>
+                <span style="display:flex;align-items:center;gap:3px"><span style="width:9px;height:9px;border-radius:2px;background:#EF9F27;display:inline-block"></span>Underweight 16%</span>
+                <span style="display:flex;align-items:center;gap:3px"><span style="width:9px;height:9px;border-radius:2px;background:#E24B4A;display:inline-block"></span>SAM 2.2%</span>
+                <span style="display:flex;align-items:center;gap:3px"><span style="width:9px;height:9px;border-radius:2px;background:#378ADD;display:inline-block"></span>Stunted 9.8%</span>
+              </div>
+              <div style="position:relative;height:150px"><canvas id="c1" role="img" aria-label="Donut chart of child nutritional status showing normal 72, underweight 16, SAM 2.2, stunted 9.8 percent">Normal 72%, Underweight 16%, SAM 2.2%, Stunted 9.8%</canvas></div>
+            </div>
+          </div>
+          <div class="card"><div class="ch"><span class="ct">High-risk alerts</span><span class="badge b-red">12 new today</span></div>
+            <div style="padding:0">
+              <table>
+                <thead><tr><th>Name</th><th>Village</th><th>Risk</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td><span class="dot dot-r" style="margin-right:5px"></span>Sunita Bhoir, 24y</td><td>Jawhar</td><td><span class="badge b-red">Severe anaemia</span></td><td><button class="btn btn-xs" onclick="sp('anc',null)">Open</button></td></tr>
+                  <tr><td><span class="dot dot-r" style="margin-right:5px"></span>Rekha Warli, 17y</td><td>Mokhada</td><td><span class="badge b-red">Teen pregnancy</span></td><td><button class="btn btn-xs">Open</button></td></tr>
+                  <tr><td><span class="dot dot-a" style="margin-right:5px"></span>Champa Tare, 30y</td><td>Vikramgad</td><td><span class="badge b-amber">High BP</span></td><td><button class="btn btn-xs">Open</button></td></tr>
+                  <tr><td><span class="dot dot-r" style="margin-right:5px"></span>Arjun Hore, 2y</td><td>Dahanu</td><td><span class="badge b-red">SAM</span></td><td><button class="btn btn-xs">Open</button></td></tr>
+                  <tr><td><span class="dot dot-r" style="margin-right:5px"></span>Baby Gavit, NB</td><td>Talasari</td><td><span class="badge b-red">Low birth wt</span></td><td><button class="btn btn-xs">Open</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="g2">
+          <div class="card"><div class="ch"><span class="ct">Monthly registrations — 2026</span></div>
+            <div class="cb"><div style="position:relative;height:160px"><canvas id="c2" role="img" aria-label="Grouped bar chart of monthly beneficiary registrations Jan to Jun 2026">Jan through Jun registration trends</canvas></div></div>
+          </div>
+          <div class="card"><div class="ch"><span class="ct">Worker performance — this week</span></div>
+            <div class="cb">
+              <div class="pbar-wrap"><div class="pbar-lbl"><span>Meena Bhoir</span><span style="font-weight:500">48/50</span></div><div class="pbar-t"><div class="pbar-f" style="width:96%;background:var(--g)"></div></div></div>
+              <div class="pbar-wrap"><div class="pbar-lbl"><span>Savita Warli</span><span style="font-weight:500">44/50</span></div><div class="pbar-t"><div class="pbar-f" style="width:88%;background:var(--g)"></div></div></div>
+              <div class="pbar-wrap"><div class="pbar-lbl"><span>Anita Koli</span><span style="font-weight:500">39/50</span></div><div class="pbar-t"><div class="pbar-f" style="width:78%;background:var(--g)"></div></div></div>
+              <div class="pbar-wrap"><div class="pbar-lbl"><span>Pushpa Gavit</span><span style="font-weight:500">31/50</span></div><div class="pbar-t"><div class="pbar-f" style="width:62%;background:var(--amber)"></div></div></div>
+              <div class="pbar-wrap"><div class="pbar-lbl"><span>Kamala Hore</span><span style="font-weight:500">22/50</span></div><div class="pbar-t"><div class="pbar-f" style="width:44%;background:var(--red)"></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card"><div class="ch"><span class="ct">Vaccination coverage — by antigen</span></div>
+          <div class="cb"><div style="position:relative;height:160px"><canvas id="c3" role="img" aria-label="Horizontal bar chart of vaccination coverage by antigen BCG OPV DPT and measles">BCG 94%, OPV0 89%, Hep B 87%, DPT1 85%, DPT3 76%, Measles 72%</canvas></div></div>
+        </div>
+      </div>
+
+      <!-- ANC MODULE -->
+      <div class="pg" id="pg-anc">
+        <div class="alert-bar"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div><div style="font-size:12px;font-weight:500;color:#A32D2D">47 high-risk pregnancies require immediate follow-up</div><div style="font-size:11px;color:#793737;margin-top:2px">Criteria: Hb &lt;7 g/dL · BP &gt;140/90 · age &lt;18 or &gt;35 · previous complications · multiple gestation</div></div></div>
+        <div class="kgrid">
+          <div class="kcard"><div class="klbl">Registered</div><div class="kval" style="color:var(--g)">342</div></div>
+          <div class="kcard"><div class="klbl">High risk</div><div class="kval" style="color:var(--red)">47</div></div>
+          <div class="kcard"><div class="klbl">Moderate risk</div><div class="kval" style="color:var(--amber)">89</div></div>
+          <div class="kcard"><div class="klbl">Normal</div><div class="kval" style="color:var(--g)">206</div></div>
+          <div class="kcard"><div class="klbl">EDD this month</div><div class="kval">28</div></div>
+        </div>
+        <div class="filters">
+          <select class="fsel"><option>All villages</option><option>Jawhar</option><option>Mokhada</option><option>Vikramgad</option><option>Talasari</option><option>Dahanu</option></select>
+          <select class="fsel"><option>All risk levels</option><option>High risk</option><option>Moderate</option><option>Normal</option></select>
+          <select class="fsel"><option>All trimesters</option><option>1st</option><option>2nd</option><option>3rd</option></select>
+          <select class="fsel"><option>All workers</option><option>Meena Bhoir</option><option>Savita Warli</option></select>
+          <button class="btn btn-p" style="margin-left:auto"><i class="ti ti-plus" aria-hidden="true"></i>Register</button>
+          <button class="btn"><i class="ti ti-download" aria-hidden="true"></i>Export</button>
+        </div>
+        <div class="card">
+          <div class="ch"><span class="ct">Pregnant women register</span><span style="font-size:11px;color:var(--color-text-secondary)">342 records</span></div>
+          <table>
+            <thead><tr><th>Beneficiary ID</th><th>Name</th><th>Age</th><th>Village</th><th>LMP</th><th>EDD</th><th>Hb</th><th>BP</th><th>Risk</th><th>Worker</th><th>Last visit</th><th></th></tr></thead>
+            <tbody>
+              <tr><td style="font-family:var(--font-mono);font-size:10px">ANC-2026-0341</td><td style="font-weight:500">Sunita Bhoir</td><td>24</td><td>Jawhar</td><td>10 Dec 25</td><td>17 Sep 26</td><td style="color:var(--red);font-weight:500">5.8</td><td>118/76</td><td><span class="badge b-red">High risk</span></td><td>Meena B.</td><td>15 Jun</td><td><button class="btn btn-xs">Open</button></td></tr>
+              <tr><td style="font-family:var(--font-mono);font-size:10px">ANC-2026-0340</td><td>Rekha Warli</td><td>17</td><td>Mokhada</td><td>15 Jan 26</td><td>22 Oct 26</td><td style="color:var(--amber);font-weight:500">9.1</td><td>122/80</td><td><span class="badge b-red">High risk</span></td><td>Savita W.</td><td>14 Jun</td><td><button class="btn btn-xs">Open</button></td></tr>
+              <tr><td style="font-family:var(--font-mono);font-size:10px">ANC-2026-0339</td><td>Champa Tare</td><td>30</td><td>Vikramgad</td><td>20 Jan 26</td><td>27 Oct 26</td><td>10.4</td><td style="color:var(--red);font-weight:500">148/94</td><td><span class="badge b-amber">Moderate</span></td><td>Anita K.</td><td>12 Jun</td><td><button class="btn btn-xs">Open</button></td></tr>
+              <tr><td style="font-family:var(--font-mono);font-size:10px">ANC-2026-0338</td><td>Lata Mahale</td><td>28</td><td>Talasari</td><td>5 Feb 26</td><td>12 Nov 26</td><td>11.2</td><td>110/70</td><td><span class="badge b-green">Normal</span></td><td>Pushpa G.</td><td>18 Jun</td><td><button class="btn btn-xs">Open</button></td></tr>
+              <tr><td style="font-family:var(--font-mono);font-size:10px">ANC-2026-0337</td><td>Manda Kadu</td><td>22</td><td>Jawhar</td><td>18 Feb 26</td><td>25 Nov 26</td><td>12.0</td><td>108/68</td><td><span class="badge b-green">Normal</span></td><td>Meena B.</td><td style="color:var(--red)">3 Jun !</td><td><button class="btn btn-xs">Open</button></td></tr>
+              <tr><td style="font-family:var(--font-mono);font-size:10px">ANC-2026-0336</td><td>Sushila Gavit</td><td>36</td><td>Dahanu</td><td>1 Mar 26</td><td>6 Dec 26</td><td style="color:var(--amber);font-weight:500">8.7</td><td>130/85</td><td><span class="badge b-amber">Moderate</span></td><td>Kamala H.</td><td>10 Jun</td><td><button class="btn btn-xs">Open</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CHILDREN -->
+      <div class="pg" id="pg-children">
+        <div class="kgrid">
+          <div class="kcard"><div class="klbl">Registered</div><div class="kval" style="color:var(--g)">5,841</div></div>
+          <div class="kcard"><div class="klbl">SAM</div><div class="kval" style="color:var(--red)">128</div></div>
+          <div class="kcard"><div class="klbl">MAM</div><div class="kval" style="color:var(--amber)">612</div></div>
+          <div class="kcard"><div class="klbl">Stunted</div><div class="kval" style="color:var(--amber)">572</div></div>
+          <div class="kcard"><div class="klbl">Normal</div><div class="kval" style="color:var(--g)">4,529</div></div>
+        </div>
+        <div class="filters">
+          <select class="fsel"><option>All villages</option><option>Jawhar</option><option>Mokhada</option></select>
+          <select class="fsel"><option>All age groups</option><option>0–6 months</option><option>6–12 months</option><option>1–3 years</option><option>3–6 years</option></select>
+          <select class="fsel"><option>All status</option><option>Normal</option><option>MAM</option><option>SAM</option><option>Stunted</option></select>
+          <button class="btn btn-p" style="margin-left:auto"><i class="ti ti-plus" aria-hidden="true"></i>Register child</button>
+          <button class="btn"><i class="ti ti-download" aria-hidden="true"></i>Export</button>
+        </div>
+        <div class="card">
+          <div class="ch"><span class="ct">Child growth registry</span></div>
+          <table>
+            <thead><tr><th>Child ID</th><th>Name</th><th>Age</th><th>Village</th><th>Weight</th><th>Height</th><th>MUAC</th><th>W/A Z</th><th>H/A Z</th><th>Status</th><th>Last visit</th></tr></thead>
+            <tbody>
+              <tr><td style="font-family:var(--font-mono);font-size:10px">CH-2024-1042</td><td style="font-weight:500">Arjun Hore</td><td>2y 3m</td><td>Dahanu</td><td style="color:var(--red);font-weight:500">7.8 kg</td><td>80 cm</td><td style="color:var(--red);font-weight:500">10.2 cm</td><td>–3.4</td><td>–2.1</td><td><span class="badge b-red">SAM</span></td><td>18 Jun</td></tr>
+              <tr><td style="font-family:var(--font-mono);font-size:10px">CH-2025-0318</td><td>Kavita Bhoir</td><td>1y 1m</td><td>Jawhar</td><td style="color:var(--amber);font-weight:500">6.9 kg</td><td>71 cm</td><td style="color:var(--amber);font-weight:500">11.8 cm</td><td>–2.4</td><td>–1.8</td><td><span class="badge b-amber">MAM</span></td><td>15 Jun</td></tr>
+              <tr><td style="font-family:var(--font-mono);font-size:10px">CH-2024-0891</td><td>Sneha Warli</td><td>3y 7m</td><td>Mokhada</td><td>12.4 kg</td><td>92 cm</td><td>13.2 cm</td><td>–0.8</td><td>–2.4</td><td><span class="badge b-amber">Stunted</span></td><td>10 Jun</td></tr>
+              <tr><td style="font-family:var(--font-mono);font-size:10px">CH-2025-1204</td><td>Rahul Gavit</td><td>8m</td><td>Vikramgad</td><td>7.2 kg</td><td>68 cm</td><td>14.5 cm</td><td>–0.3</td><td>+0.1</td><td><span class="badge b-green">Normal</span></td><td>20 Jun</td></tr>
+              <tr><td style="font-family:var(--font-mono);font-size:10px">CH-2023-0277</td><td>Priya Kadu</td><td>5y 2m</td><td>Talasari</td><td>14.8 kg</td><td>104 cm</td><td>15.1 cm</td><td>–1.1</td><td>–1.3</td><td><span class="badge b-green">Normal</span></td><td>5 Jun</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- NEWBORN -->
+      <div class="pg" id="pg-newborn">
+        <div class="kgrid">
+          <div class="kcard"><div class="klbl">Newborns 0–1m</div><div class="kval" style="color:var(--g)">68</div></div>
+          <div class="kcard"><div class="klbl">Low birth wt</div><div class="kval" style="color:var(--red)">34</div><div class="ksub">&lt;2500g</div></div>
+          <div class="kcard"><div class="klbl">Premature</div><div class="kval" style="color:var(--red)">11</div><div class="ksub">&lt;37 weeks</div></div>
+          <div class="kcard"><div class="klbl">Early BF initiation</div><div class="kval" style="color:var(--g)">58</div><div class="ksub">within 1hr</div></div>
+        </div>
+        <div class="card"><div class="ch"><span class="ct">Newborn register</span><button class="btn btn-p btn-xs"><i class="ti ti-plus" aria-hidden="true"></i>Add birth outcome</button></div>
+          <table>
+            <thead><tr><th>ID</th><th>Baby</th><th>Mother</th><th>DOB</th><th>Birth weight</th><th>Gestation</th><th>Place</th><th>EBF in 1hr</th><th>Risk</th></tr></thead>
+            <tbody>
+              <tr><td style="font-family:var(--font-mono);font-size:10px">NB-2026-068</td><td>Baby Gavit (F)</td><td>Lata Gavit</td><td>20 Jun 2026</td><td style="color:var(--red);font-weight:500">1,980 g</td><td>34 wks</td><td>Home</td><td><span class="badge b-red">No</span></td><td><span class="badge b-red">High risk</span></td></tr>
+              <tr><td style="font-family:var(--font-mono);font-size:10px">NB-2026-067</td><td>Baby Warli (M)</td><td>Sunita Warli</td><td>18 Jun 2026</td><td style="color:var(--amber);font-weight:500">2,350 g</td><td>37 wks</td><td>PHC</td><td><span class="badge b-green">Yes</span></td><td><span class="badge b-amber">Moderate</span></td></tr>
+              <tr><td style="font-family:var(--font-mono);font-size:10px">NB-2026-066</td><td>Raj Bhoir (M)</td><td>Anita Bhoir</td><td>15 Jun 2026</td><td>3,100 g</td><td>39 wks</td><td>PHC</td><td><span class="badge b-green">Yes</span></td><td><span class="badge b-green">Normal</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VISITS -->
+      <div class="pg" id="pg-visits">
+        <div class="kgrid">
+          <div class="kcard"><div class="klbl">Completed today</div><div class="kval" style="color:var(--g)">54</div></div>
+          <div class="kcard"><div class="klbl">Pending</div><div class="kval" style="color:var(--amber)">8</div></div>
+          <div class="kcard"><div class="klbl">Overdue</div><div class="kval" style="color:var(--red)">13</div></div>
+          <div class="kcard"><div class="klbl">This week</div><div class="kval">312</div></div>
+        </div>
+        <div class="filters">
+          <select class="fsel"><option>All workers</option><option>Meena Bhoir</option><option>Savita Warli</option></select>
+          <select class="fsel"><option>All villages</option><option>Jawhar</option><option>Mokhada</option></select>
+          <select class="fsel"><option>All types</option><option>ANC visit</option><option>Newborn visit</option><option>Growth monitoring</option></select>
+          <select class="fsel"><option>Today</option><option>This week</option><option>This month</option></select>
+        </div>
+        <div class="card"><div class="ch"><span class="ct">Visit schedule — 26 June 2026</span></div>
+          <table>
+            <thead><tr><th>Time</th><th>Beneficiary</th><th>Visit type</th><th>Village</th><th>Worker</th><th>Priority</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>8:00 AM</td><td>Sunita Bhoir</td><td>ANC follow-up</td><td>Jawhar</td><td>Meena Bhoir</td><td><span class="badge b-red">Urgent</span></td><td><span class="badge b-green">Done</span></td></tr>
+              <tr><td>9:30 AM</td><td>Baby Gavit</td><td>Newborn D3 visit</td><td>Talasari</td><td>Pushpa Gavit</td><td><span class="badge b-red">High risk</span></td><td><span class="badge b-amber">Pending</span></td></tr>
+              <tr><td>10:00 AM</td><td>Arjun Hore</td><td>Growth monitoring</td><td>Dahanu</td><td>Kamala Hore</td><td><span class="badge b-red">SAM</span></td><td><span class="badge b-amber">Pending</span></td></tr>
+              <tr><td>11:00 AM</td><td>Rekha Warli</td><td>ANC visit 1</td><td>Mokhada</td><td>Savita Warli</td><td><span class="badge b-amber">Moderate</span></td><td><span class="badge b-green">Done</span></td></tr>
+              <tr><td>2:00 PM</td><td>Champa Tare</td><td>ANC follow-up</td><td>Vikramgad</td><td>Anita Koli</td><td><span class="badge b-amber">Moderate</span></td><td><span class="badge b-gray">Scheduled</span></td></tr>
+              <tr style="background:rgba(252,235,235,.4)"><td>—</td><td>Manda Kadu</td><td>ANC visit 2</td><td>Jawhar</td><td>Meena Bhoir</td><td><span class="badge b-blue">Normal</span></td><td><span class="badge b-red">Overdue +3d</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="pg" id="pg-analytics">
+        <div class="filters">
+          <select class="fsel"><option>All villages</option><option>Jawhar</option><option>Mokhada</option></select>
+          <select class="fsel"><option>Jan–Jun 2026</option><option>Jul–Dec 2025</option></select>
+          <button class="btn"><i class="ti ti-download" aria-hidden="true"></i>Export PDF</button>
+          <button class="btn"><i class="ti ti-table-export" aria-hidden="true"></i>Export Excel</button>
+        </div>
+        <div class="g2">
+          <div class="card"><div class="ch"><span class="ct">Avg weight-for-age Z-score trend</span></div>
+            <div class="cb"><div style="position:relative;height:160px"><canvas id="c4" role="img" aria-label="Line chart showing average weight for age Z score improving from -1.8 in Jan to -1.3 in Jun 2026">Jan -1.8 through Jun -1.3</canvas></div></div>
+          </div>
+          <div class="card"><div class="ch"><span class="ct">Village-wise coverage comparison</span></div>
+            <div class="cb"><div style="position:relative;height:160px"><canvas id="c5" role="img" aria-label="Grouped bar chart comparing ANC coverage vaccination and growth monitoring across five villages">Jawhar Mokhada Vikramgad Talasari Dahanu</canvas></div></div>
+          </div>
+        </div>
+        <div class="card"><div class="ch"><span class="ct">Pregnancy risk distribution</span></div>
+          <div class="cb">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;font-size:11px">
+              <span style="display:flex;align-items:center;gap:3px"><span style="width:9px;height:9px;border-radius:2px;background:#639922;display:inline-block"></span>Normal 60%</span>
+              <span style="display:flex;align-items:center;gap:3px"><span style="width:9px;height:9px;border-radius:2px;background:#EF9F27;display:inline-block"></span>Moderate 26%</span>
+              <span style="display:flex;align-items:center;gap:3px"><span style="width:9px;height:9px;border-radius:2px;background:#E24B4A;display:inline-block"></span>High risk 14%</span>
+            </div>
+            <div style="position:relative;height:130px"><canvas id="c6" role="img" aria-label="Pie chart of pregnancy risk distribution normal 60 moderate 26 high 14 percent">Normal 60%, Moderate 26%, High 14%</canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIELD WORKERS -->
+      <div class="pg" id="pg-workers">
+        <div class="card"><div class="ch"><span class="ct">Field worker performance — June 2026</span><button class="btn btn-xs"><i class="ti ti-download" aria-hidden="true"></i>Export</button></div>
+          <table>
+            <thead><tr><th>Name</th><th>Villages</th><th>Visits due</th><th>Visits done</th><th>Completion</th><th>Overdue</th><th>Syncs today</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:500">Meena Bhoir</td><td>Jawhar (14)</td><td>50</td><td>48</td><td><span class="badge b-green">96%</span></td><td>0</td><td>3</td><td><span class="badge b-green">Active</span></td></tr>
+              <tr><td style="font-weight:500">Savita Warli</td><td>Mokhada (11)</td><td>50</td><td>44</td><td><span class="badge b-green">88%</span></td><td>1</td><td>2</td><td><span class="badge b-green">Active</span></td></tr>
+              <tr><td style="font-weight:500">Anita Koli</td><td>Vikramgad (9)</td><td>50</td><td>39</td><td><span class="badge b-amber">78%</span></td><td>3</td><td>1</td><td><span class="badge b-green">Active</span></td></tr>
+              <tr><td style="font-weight:500">Pushpa Gavit</td><td>Talasari (8)</td><td>50</td><td>31</td><td><span class="badge b-amber">62%</span></td><td>6</td><td>1</td><td><span class="badge b-green">Active</span></td></tr>
+              <tr><td style="font-weight:500">Kamala Hore</td><td>Dahanu (11)</td><td>50</td><td>22</td><td><span class="badge b-red">44%</span></td><td>9</td><td>0</td><td><span class="badge b-amber">Inactive 2d</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REPORTS -->
+      <div class="pg" id="pg-reports">
+        <div class="g2">
+          <div class="card"><div class="ch"><span class="ct">Standard reports</span></div>
+            <div style="padding:0">
+              <table>
+                <thead><tr><th>Report</th><th>Category</th><th>Format</th></tr></thead>
+                <tbody>
+                  <tr><td>Monthly ANC summary</td><td><span class="badge b-blue">MIS</span></td><td><button class="btn btn-xs"><i class="ti ti-download" aria-hidden="true"></i>Excel</button></td></tr>
+                  <tr><td>Child growth report</td><td><span class="badge b-green">Growth</span></td><td><button class="btn btn-xs"><i class="ti ti-download" aria-hidden="true"></i>Excel</button></td></tr>
+                  <tr><td>High-risk cases</td><td><span class="badge b-red">Alert</span></td><td><button class="btn btn-xs"><i class="ti ti-download" aria-hidden="true"></i>PDF</button></td></tr>
+                  <tr><td>Vaccination coverage</td><td><span class="badge b-teal">Coverage</span></td><td><button class="btn btn-xs"><i class="ti ti-download" aria-hidden="true"></i>Excel</button></td></tr>
+                  <tr><td>Worker performance</td><td><span class="badge b-gray">HR</span></td><td><button class="btn btn-xs"><i class="ti ti-download" aria-hidden="true"></i>Excel</button></td></tr>
+                  <tr><td>Village coverage</td><td><span class="badge b-blue">Coverage</span></td><td><button class="btn btn-xs"><i class="ti ti-download" aria-hidden="true"></i>PDF</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card"><div class="ch"><span class="ct">Custom report builder</span></div>
+            <div class="cb">
+              <div class="form-grid">
+                <div class="fg"><label>Module</label><select><option>Pregnant women (ANC)</option><option>Children 0–6y</option><option>Newborns</option><option>Visits</option></select></div>
+                <div class="fg"><label>Date range</label><input type="date"></div>
+                <div class="fg"><label>Village</label><select><option>All</option><option>Jawhar</option><option>Mokhada</option></select></div>
+                <div class="fg"><label>Output format</label><select><option>Excel (.xlsx)</option><option>PDF</option><option>CSV</option></select></div>
+                <div class="fg"><label>Risk level filter</label><select><option>All</option><option>High risk only</option><option>Moderate+</option></select></div>
+                <div class="fg"><label>Worker</label><select><option>All</option><option>Meena Bhoir</option></select></div>
+              </div>
+              <button class="btn btn-p" style="margin-top:10px;width:100%;justify-content:center"><i class="ti ti-report-analytics" aria-hidden="true"></i>Generate report</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USERS -->
+      <div class="pg" id="pg-users">
+        <div class="kgrid">
+          <div class="kcard"><div class="klbl">Total users</div><div class="kval">41</div></div>
+          <div class="kcard"><div class="klbl">Field workers</div><div class="kval">28</div></div>
+          <div class="kcard"><div class="klbl">Project officers</div><div class="kval">8</div></div>
+          <div class="kcard"><div class="klbl">Managers</div><div class="kval">4</div></div>
+        </div>
+        <div class="card"><div class="ch"><span class="ct">User management</span><button class="btn btn-p btn-xs"><i class="ti ti-user-plus" aria-hidden="true"></i>Add user</button></div>
+          <table>
+            <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Territory</th><th>Last login</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:500">Sunanda Kadam</td><td style="font-family:var(--font-mono);font-size:10px">sunanda.k</td><td><span class="role-badge rb-ceo">CEO / Admin</span></td><td>All</td><td>Today 9:14 AM</td><td><span class="badge b-green">Active</span></td><td><button class="btn btn-xs"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+              <tr><td style="font-weight:500">Vijay Patil</td><td style="font-family:var(--font-mono);font-size:10px">vijay.p</td><td><span class="role-badge rb-pm">Prog manager</span></td><td>Palghar district</td><td>Today 8:45 AM</td><td><span class="badge b-green">Active</span></td><td><button class="btn btn-xs"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+              <tr><td>Priya Nalawade</td><td style="font-family:var(--font-mono);font-size:10px">priya.n</td><td><span class="role-badge rb-po">Project officer</span></td><td>Jawhar block</td><td>Today 10:02 AM</td><td><span class="badge b-green">Active</span></td><td><button class="btn btn-xs"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+              <tr><td>Meena Bhoir</td><td style="font-family:var(--font-mono);font-size:10px">meena.b</td><td><span class="role-badge rb-fw">Field worker</span></td><td>Jawhar (14 vill.)</td><td>Today 7:30 AM</td><td><span class="badge b-green">Active</span></td><td><button class="btn btn-xs"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+              <tr><td>Kamala Hore</td><td style="font-family:var(--font-mono);font-size:10px">kamala.h</td><td><span class="role-badge rb-fw">Field worker</span></td><td>Dahanu (11 vill.)</td><td>2 days ago</td><td><span class="badge b-amber">Inactive</span></td><td><button class="btn btn-xs"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VILLAGES -->
+      <div class="pg" id="pg-villages">
+        <div class="card"><div class="ch"><span class="ct">Village & territory mapping</span><button class="btn btn-p btn-xs"><i class="ti ti-plus" aria-hidden="true"></i>Add village</button></div>
+          <table>
+            <thead><tr><th>Village</th><th>Block</th><th>Households</th><th>Field worker</th><th>Pregnancies</th><th>Children 0–5</th><th>ANC coverage</th><th>Vacc coverage</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:500">Jawhar</td><td>Jawhar</td><td>1,240</td><td>Meena Bhoir</td><td>68</td><td>1,102</td><td><span class="badge b-green">89%</span></td><td><span class="badge b-green">87%</span></td></tr>
+              <tr><td style="font-weight:500">Mokhada</td><td>Mokhada</td><td>980</td><td>Savita Warli</td><td>54</td><td>876</td><td><span class="badge b-green">84%</span></td><td><span class="badge b-green">81%</span></td></tr>
+              <tr><td style="font-weight:500">Vikramgad</td><td>Vikramgad</td><td>820</td><td>Anita Koli</td><td>47</td><td>748</td><td><span class="badge b-amber">76%</span></td><td><span class="badge b-amber">74%</span></td></tr>
+              <tr><td style="font-weight:500">Talasari</td><td>Talasari</td><td>760</td><td>Pushpa Gavit</td><td>39</td><td>692</td><td><span class="badge b-amber">71%</span></td><td><span class="badge b-amber">70%</span></td></tr>
+              <tr><td style="font-weight:500">Dahanu</td><td>Dahanu</td><td>1,100</td><td>Kamala Hore</td><td>61</td><td>985</td><td><span class="badge b-red">58%</span></td><td><span class="badge b-red">55%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- AUDIT -->
+      <div class="pg" id="pg-audit">
+        <div class="filters">
+          <select class="fsel"><option>All roles</option><option>Field worker</option><option>Project officer</option><option>CEO</option></select>
+          <select class="fsel"><option>All actions</option><option>CREATE</option><option>UPDATE</option><option>DELETE</option><option>EXPORT</option><option>LOGIN</option></select>
+          <select class="fsel"><option>Today</option><option>This week</option><option>This month</option></select>
+          <button class="btn" style="margin-left:auto"><i class="ti ti-download" aria-hidden="true"></i>Export</button>
+        </div>
+        <div class="card"><div class="ch"><span class="ct">Audit trail</span></div>
+          <table>
+            <thead><tr><th>Timestamp</th><th>User</th><th>Role</th><th>Action</th><th>Module</th><th>Record</th><th>IP</th></tr></thead>
+            <tbody>
+              <tr><td style="font-size:10px;font-family:var(--font-mono)">26 Jun 2026 10:14:32</td><td>meena.b</td><td><span class="badge b-teal">Field worker</span></td><td><span class="badge b-green">CREATE</span></td><td>ANC registration</td><td style="font-family:var(--font-mono);font-size:10px">ANC-2026-0342</td><td style="font-family:var(--font-mono);font-size:10px">10.0.1.42</td></tr>
+              <tr><td style="font-size:10px;font-family:var(--font-mono)">26 Jun 2026 09:58:11</td><td>vijay.p</td><td><span class="badge b-amber">Prog manager</span></td><td><span class="badge b-blue">EXPORT</span></td><td>Reports</td><td style="font-family:var(--font-mono);font-size:10px">RPT-20260626</td><td style="font-family:var(--font-mono);font-size:10px">103.22.41.8</td></tr>
+              <tr><td style="font-size:10px;font-family:var(--font-mono)">26 Jun 2026 09:44:05</td><td>priya.n</td><td><span class="badge b-blue">Proj officer</span></td><td><span class="badge b-amber">UPDATE</span></td><td>Child growth</td><td style="font-family:var(--font-mono);font-size:10px">CH-2024-1042</td><td style="font-family:var(--font-mono);font-size:10px">10.0.1.38</td></tr>
+              <tr><td style="font-size:10px;font-family:var(--font-mono)">26 Jun 2026 08:30:18</td><td>sunanda.k</td><td><span class="badge" style="background:#EEEDFE;color:#3C3489">CEO</span></td><td><span class="badge b-gray">LOGIN</span></td><td>Auth</td><td style="font-family:var(--font-mono);font-size:10px">—</td><td style="font-family:var(--font-mono);font-size:10px">122.161.0.4</td></tr>
+              <tr><td style="font-size:10px;font-family:var(--font-mono)">25 Jun 2026 17:12:44</td><td>meena.b</td><td><span class="badge b-teal">Field worker</span></td><td><span class="badge b-teal">SYNC</span></td><td>Offline sync</td><td style="font-family:var(--font-mono);font-size:10px">14 records</td><td style="font-family:var(--font-mono);font-size:10px">10.0.1.42</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="pg" id="pg-settings">
+        <div class="g2">
+          <div class="card"><div class="ch"><span class="ct">System configuration</span></div>
+            <div class="cb">
+              <div class="stat-row"><span style="font-size:12px;color:var(--color-text-secondary)">Organisation</span><span style="font-size:12px;font-weight:500">Aroehan</span></div>
+              <div class="stat-row"><span style="font-size:12px;color:var(--color-text-secondary)">Version</span><span style="font-size:12px;font-weight:500">MNCH v2.1.0</span></div>
+              <div class="stat-row"><span style="font-size:12px;color:var(--color-text-secondary)">DB backup</span><span class="badge b-green">Daily · last 2 AM</span></div>
+              <div class="stat-row"><span style="font-size:12px;color:var(--color-text-secondary)">Encryption</span><span class="badge b-green">AES-256 active</span></div>
+              <div class="stat-row"><span style="font-size:12px;color:var(--color-text-secondary)">OTP auth</span><span class="badge b-green">Enabled</span></div>
+              <div class="stat-row"><span style="font-size:12px;color:var(--color-text-secondary)">REST API</span><span class="badge b-blue">Ready</span></div>
+            </div>
+          </div>
+          <div class="card"><div class="ch"><span class="ct">Risk thresholds</span></div>
+            <div class="cb">
+              <div class="stat-row"><span style="font-size:12px;color:var(--color-text-secondary)">Hb — high risk</span><span style="font-size:12px;font-weight:500">&lt; 7.0 g/dL</span></div>
+              <div class="stat-row"><span style="font-size:12px;color:var(--color-text-secondary)">Hb — moderate</span><span style="font-size:12px;font-weight:500">7.0–9.9 g/dL</span></div>
+              <div class="stat-row"><span style="font-size:12px;color:var(--color-text-secondary)">BP — high risk</span><span style="font-size:12px;font-weight:500">&gt; 140/90 mmHg</span></div>
+              <div class="stat-row"><span style="font-size:12px;color:var(--color-text-secondary)">SAM MUAC</span><span style="font-size:12px;font-weight:500">&lt; 11.5 cm</span></div>
+              <div class="stat-row"><span style="font-size:12px;color:var(--color-text-secondary)">MAM MUAC</span><span style="font-size:12px;font-weight:500">11.5–12.5 cm</span></div>
+              <div class="stat-row"><span style="font-size:12px;color:var(--color-text-secondary)">Low birth weight</span><span style="font-size:12px;font-weight:500">&lt; 2500 g</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const pages={dash:'Dashboard',analytics:'Analytics',anc:'Pregnant women (ANC)',newborn:'Newborn monitoring',children:'Children 0–6y',visits:'Scheduled visits',workers:'Field workers',reports:'Reports & exports',users:'User management',villages:'Village mapping',audit:'Audit logs',settings:'Settings'};
+function sp(id,el){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));
+  const pg=document.getElementById('pg-'+id);
+  if(pg)pg.classList.add('act');
+  if(el)el.classList.add('act');
+  document.getElementById('ptitle').textContent=pages[id]||id;
+  document.getElementById('pbc').textContent='/ '+(pages[id]||id);
+}
+const dk=matchMedia('(prefers-color-scheme: dark)').matches;
+const gc=dk?'rgba(255,255,255,.07)':'rgba(0,0,0,.05)';
+const tc=dk?'#999':'#888';
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:['Normal','Underweight','SAM','Stunted'],datasets:[{data:[72,16,2.2,9.8],backgroundColor:['#639922','#EF9F27','#E24B4A','#378ADD'],borderWidth:3,borderColor:dk?'#1e1e1e':'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false}}}});
+new Chart(document.getElementById('c2'),{type:'bar',data:{labels:['Jan','Feb','Mar','Apr','May','Jun'],datasets:[{label:'Pregnant',data:[42,38,51,49,54,58],backgroundColor:'#1D9E75',borderRadius:2},{label:'Children',data:[380,340,460,440,490,520],backgroundColor:'rgba(55,138,221,.5)',borderRadius:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{color:gc}},y:{ticks:{color:tc,font:{size:10}},grid:{color:gc}}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:['BCG','OPV0','Hep B','DPT1','DPT3','Measles'],datasets:[{data:[94,89,87,85,76,72],backgroundColor:['#1D9E75','#1D9E75','#1D9E75','#EF9F27','#EF9F27','#E24B4A'],borderRadius:2}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{max:100,ticks:{color:tc,font:{size:10},callback:v=>v+'%'},grid:{color:gc}},y:{ticks:{color:tc,font:{size:10}},grid:{color:gc}}}}});
+new Chart(document.getElementById('c4'),{type:'line',data:{labels:['Jan','Feb','Mar','Apr','May','Jun'],datasets:[{data:[-1.8,-1.7,-1.6,-1.5,-1.4,-1.3],borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,.1)',tension:0.4,fill:true,pointBackgroundColor:'#1D9E75',pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{color:gc}},y:{ticks:{color:tc,font:{size:10}},grid:{color:gc}}}}});
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:['Jawhar','Mokhada','Vikramgad','Talasari','Dahanu'],datasets:[{label:'ANC',data:[89,84,76,71,58],backgroundColor:'#1D9E75',borderRadius:2},{label:'Vaccination',data:[87,81,74,70,55],backgroundColor:'rgba(239,159,39,.7)',borderRadius:2},{label:'Growth monitoring',data:[82,78,71,66,51],backgroundColor:'rgba(55,138,221,.6)',borderRadius:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{color:gc}},y:{max:100,ticks:{color:tc,font:{size:10},callback:v=>v+'%'},grid:{color:gc}}}}});
+new Chart(document.getElementById('c6'),{type:'pie',data:{labels:['Normal','Moderate','High risk'],datasets:[{data:[60,26,14],backgroundColor:['#639922','#EF9F27','#E24B4A'],borderWidth:3,borderColor:dk?'#1e1e1e':'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+</script>

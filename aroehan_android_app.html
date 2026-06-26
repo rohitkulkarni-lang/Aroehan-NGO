@@ -1,0 +1,440 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#1D9E75;--gd:#085041;--gl:#E1F5EE;--glm:#9FE1CB;--red:#E24B4A;--amber:#EF9F27;--blue:#378ADD;--rr:16px;--rm:10px;--rs:6px}
+body{font-family:var(--font-sans);background:var(--color-background-tertiary);padding:24px 16px;display:flex;flex-direction:column;align-items:center}
+.section-label{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px;align-self:flex-start;width:100%;max-width:700px}
+.phones-row{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;width:100%;max-width:700px;margin-bottom:28px}
+.phone{width:280px;background:#111;border-radius:36px;padding:10px;flex-shrink:0}
+.phone-inner{background:var(--color-background-primary);border-radius:28px;overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+.status-bar{background:var(--gd);padding:5px 16px;display:flex;justify-content:space-between;align-items:center}
+.status-bar span{font-size:11px;color:#9FE1CB;font-weight:500}
+.top-bar{background:var(--gd);padding:10px 14px 12px;display:flex;align-items:center;gap:10px}
+.top-bar-back{color:#9FE1CB;font-size:20px;cursor:pointer;line-height:1}
+.top-bar-title{color:#fff;font-size:15px;font-weight:500;flex:1}
+.top-bar-icon{color:#9FE1CB;font-size:20px}
+.screen{flex:1;overflow:hidden;background:var(--color-background-primary)}
+.s-pad{padding:14px}
+.s-section{font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
+.s-card{background:var(--color-background-secondary);border-radius:var(--rm);padding:12px 14px;margin-bottom:8px;border:0.5px solid var(--color-border-tertiary)}
+.s-row{display:flex;justify-content:space-between;align-items:center}
+.s-label{font-size:12px;color:var(--color-text-secondary)}
+.s-value{font-size:12px;font-weight:500}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:500}
+.b-red{background:#FCEBEB;color:#A32D2D}
+.b-amber{background:#FAEEDA;color:#854F0B}
+.b-green{background:#EAF3DE;color:#3B6D11}
+.b-blue{background:#E6F1FB;color:#185FA5}
+.b-gray{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary)}
+.kpi-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kpi-mini{background:var(--color-background-secondary);border-radius:var(--rm);padding:10px 12px;border:0.5px solid var(--color-border-tertiary)}
+.kpi-mini .lbl{font-size:10px;color:var(--color-text-secondary);margin-bottom:3px}
+.kpi-mini .val{font-size:20px;font-weight:500}
+.list-item{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.list-item:last-child{border-bottom:none}
+.list-avatar{width:36px;height:36px;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--gd);flex-shrink:0}
+.list-main{flex:1;min-width:0}
+.list-name{font-size:13px;font-weight:500;margin-bottom:2px}
+.list-sub{font-size:11px;color:var(--color-text-secondary)}
+.list-right{text-align:right;flex-shrink:0}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot-red{background:var(--red)}
+.dot-amber{background:var(--amber)}
+.dot-green{background:var(--g)}
+.alert-banner{background:#FCEBEB;border-left:3px solid var(--red);border-radius:0;padding:10px 14px;display:flex;gap:8px}
+.alert-banner i{color:var(--red);font-size:16px;flex-shrink:0;margin-top:1px}
+.alert-title{font-size:12px;font-weight:500;color:#A32D2D}
+.alert-sub{font-size:11px;color:#793737;margin-top:2px}
+.fab{position:absolute;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;cursor:pointer;border:none}
+.fab i{color:#fff;font-size:22px}
+.bottom-nav{background:var(--color-background-primary);border-top:0.5px solid var(--color-border-tertiary);display:flex}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 4px 10px;cursor:pointer;font-size:10px;color:var(--color-text-secondary);gap:3px}
+.bnav-item.active{color:var(--g)}
+.bnav-item i{font-size:20px}
+.form-field{margin-bottom:10px}
+.form-field label{font-size:11px;font-weight:500;color:var(--color-text-secondary);display:block;margin-bottom:4px}
+.form-field input,.form-field select,.form-field textarea{width:100%;font-family:var(--font-sans);font-size:13px;padding:8px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--rs);background:var(--color-background-primary);color:var(--color-text-primary)}
+.form-field textarea{min-height:56px;resize:none}
+.btn-full{width:100%;padding:11px;background:var(--g);color:#fff;border:none;border-radius:var(--rm);font-size:14px;font-weight:500;font-family:var(--font-sans);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px}
+.btn-outline{width:100%;padding:10px;background:transparent;color:var(--g);border:0.5px solid var(--g);border-radius:var(--rm);font-size:13px;font-weight:500;font-family:var(--font-sans);cursor:pointer;margin-top:6px}
+.sync-bar{background:var(--gl);padding:7px 14px;display:flex;align-items:center;gap:7px;font-size:11px;color:var(--gd)}
+.sync-bar i{font-size:14px}
+.risk-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:12px;font-size:10px;font-weight:500}
+.progress-wrap{margin:10px 0}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;color:var(--color-text-secondary)}
+.progress-track{height:6px;background:var(--color-border-tertiary);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:var(--g);border-radius:3px}
+.muac-bar{display:flex;height:14px;border-radius:6px;overflow:hidden;margin:8px 0}
+.muac-seg{display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;color:#fff}
+.nav-tabs{display:flex;background:var(--color-background-secondary);border-radius:var(--rs);padding:2px;margin:12px 14px}
+.nav-tab{flex:1;text-align:center;padding:5px;border-radius:4px;font-size:11px;cursor:pointer;color:var(--color-text-secondary)}
+.nav-tab.active{background:var(--color-background-primary);color:var(--g);font-weight:500}
+.visit-card{margin:0 14px 8px;background:var(--color-background-secondary);border-radius:var(--rm);padding:11px 12px;border-left:3px solid var(--g)}
+.visit-card.urgent{border-left-color:var(--red)}
+.visit-card.pending{border-left-color:var(--amber)}
+.visit-name{font-size:13px;font-weight:500;margin-bottom:3px}
+.visit-meta{font-size:11px;color:var(--color-text-secondary)}
+.visit-footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.btn-sm-g{padding:4px 12px;background:var(--g);color:#fff;border:none;border-radius:var(--rs);font-size:11px;font-family:var(--font-sans);cursor:pointer}
+.offline-chip{display:inline-flex;align-items:center;gap:4px;background:#FAEEDA;color:#854F0B;border-radius:10px;padding:2px 8px;font-size:10px;font-weight:500}
+</style>
+
+<h2 class="sr-only">Aroehan MNCH Android mobile application screens for field workers, showing home, visit schedule, beneficiary registration, and growth monitoring</h2>
+
+<div class="section-label">Android mobile app — field worker interface (offline-first)</div>
+
+<div class="phones-row">
+
+  <!-- PHONE 1: HOME -->
+  <div class="phone">
+    <div class="phone-inner">
+      <div class="status-bar"><span>09:14</span><span><i class="ti ti-wifi-off" style="font-size:12px"></i> Offline</span></div>
+      <div class="top-bar">
+        <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff">MB</div>
+        <div style="flex:1;padding-left:6px"><div style="font-size:13px;font-weight:500;color:#fff">Meena Bhoir</div><div style="font-size:10px;color:#9FE1CB">Jawhar Block · Field Worker</div></div>
+        <i class="ti ti-bell top-bar-icon"></i>
+      </div>
+      <div class="sync-bar"><i class="ti ti-cloud-off" aria-hidden="true"></i><span>Offline — 14 records queued · Last sync 2h ago</span><span style="margin-left:auto" class="offline-chip"><i class="ti ti-refresh" style="font-size:10px"></i>Sync</span></div>
+      <div class="screen s-pad" style="flex:1;overflow-y:auto">
+        <div class="kpi-row">
+          <div class="kpi-mini"><div class="lbl">Today's visits</div><div class="val" style="color:var(--g)">12</div></div>
+          <div class="kpi-mini"><div class="lbl">Completed</div><div class="val">7</div></div>
+          <div class="kpi-mini"><div class="lbl">Pending</div><div class="val" style="color:var(--amber)">5</div></div>
+          <div class="kpi-mini"><div class="lbl">Overdue</div><div class="val" style="color:var(--red)">2</div></div>
+        </div>
+        <div class="alert-banner">
+          <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+          <div><div class="alert-title">Urgent — Sunita Bhoir (ANC)</div><div class="alert-sub">Hb 5.8 g/dL flagged. Visit required today.</div></div>
+        </div>
+        <div class="s-section">Quick actions</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
+          <div style="background:var(--color-background-secondary);border-radius:var(--rm);padding:12px 6px;text-align:center;border:0.5px solid var(--color-border-tertiary)"><i class="ti ti-user-plus" style="font-size:22px;color:var(--g);display:block;margin-bottom:4px" aria-hidden="true"></i><span style="font-size:10px;color:var(--color-text-secondary)">Register</span></div>
+          <div style="background:var(--color-background-secondary);border-radius:var(--rm);padding:12px 6px;text-align:center;border:0.5px solid var(--color-border-tertiary)"><i class="ti ti-clipboard-check" style="font-size:22px;color:var(--blue);display:block;margin-bottom:4px" aria-hidden="true"></i><span style="font-size:10px;color:var(--color-text-secondary)">Visit</span></div>
+          <div style="background:var(--color-background-secondary);border-radius:var(--rm);padding:12px 6px;text-align:center;border:0.5px solid var(--color-border-tertiary)"><i class="ti ti-ruler-2" style="font-size:22px;color:var(--amber);display:block;margin-bottom:4px" aria-hidden="true"></i><span style="font-size:10px;color:var(--color-text-secondary)">Growth</span></div>
+          <div style="background:var(--color-background-secondary);border-radius:var(--rm);padding:12px 6px;text-align:center;border:0.5px solid var(--color-border-tertiary)"><i class="ti ti-baby-carriage" style="font-size:22px;color:var(--blue);display:block;margin-bottom:4px" aria-hidden="true"></i><span style="font-size:10px;color:var(--color-text-secondary)">Newborn</span></div>
+          <div style="background:var(--color-background-secondary);border-radius:var(--rm);padding:12px 6px;text-align:center;border:0.5px solid var(--color-border-tertiary)"><i class="ti ti-vaccine" style="font-size:22px;color:var(--g);display:block;margin-bottom:4px" aria-hidden="true"></i><span style="font-size:10px;color:var(--color-text-secondary)">Vaccine</span></div>
+          <div style="background:var(--color-background-secondary);border-radius:var(--rm);padding:12px 6px;text-align:center;border:0.5px solid var(--color-border-tertiary)"><i class="ti ti-book" style="font-size:22px;color:var(--amber);display:block;margin-bottom:4px" aria-hidden="true"></i><span style="font-size:10px;color:var(--color-text-secondary)">Counsel</span></div>
+        </div>
+        <div class="s-section">Today's schedule</div>
+        <div class="visit-card urgent">
+          <div class="visit-name">Sunita Bhoir <span class="badge b-red" style="font-size:9px">Urgent</span></div>
+          <div class="visit-meta">ANC Follow-up · HH-JW-047 · Jawhar</div>
+          <div class="visit-footer"><span style="font-size:11px;color:var(--color-text-secondary)">9:00 AM</span><button class="btn-sm-g">Start Visit</button></div>
+        </div>
+        <div class="visit-card pending">
+          <div class="visit-name">Rekha Warli</div>
+          <div class="visit-meta">ANC Visit 1 · HH-MK-012 · Mokhada</div>
+          <div class="visit-footer"><span style="font-size:11px;color:var(--color-text-secondary)">10:30 AM</span><span class="badge b-green">Done</span></div>
+        </div>
+        <div class="visit-card">
+          <div class="visit-name">Arjun Hore <span class="badge b-red" style="font-size:9px">SAM</span></div>
+          <div class="visit-meta">Growth Monitoring · HH-DH-031 · Dahanu</div>
+          <div class="visit-footer"><span style="font-size:11px;color:var(--color-text-secondary)">2:00 PM</span><button class="btn-sm-g">Start Visit</button></div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="bnav-item active"><i class="ti ti-home" aria-hidden="true"></i>Home</div>
+        <div class="bnav-item"><i class="ti ti-calendar" aria-hidden="true"></i>Visits</div>
+        <div class="bnav-item"><i class="ti ti-users" aria-hidden="true"></i>Families</div>
+        <div class="bnav-item"><i class="ti ti-bell" aria-hidden="true"></i>Alerts</div>
+        <div class="bnav-item"><i class="ti ti-user-circle" aria-hidden="true"></i>Profile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHONE 2: ANC REGISTRATION -->
+  <div class="phone">
+    <div class="phone-inner">
+      <div class="status-bar"><span>10:22</span><span><i class="ti ti-wifi-off" style="font-size:12px"></i> Offline</span></div>
+      <div class="top-bar">
+        <i class="ti ti-arrow-left top-bar-back" aria-hidden="true"></i>
+        <div class="top-bar-title">Register — Pregnant Woman</div>
+      </div>
+      <div class="sync-bar"><i class="ti ti-device-floppy" style="font-size:13px" aria-hidden="true"></i><span>Will save locally · syncs when online</span></div>
+      <div class="screen s-pad" style="flex:1;overflow-y:auto">
+        <div class="s-section">Personal details</div>
+        <div class="form-field"><label>Full name</label><input type="text" value="Sushila Gavit"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="form-field"><label>Age</label><input type="number" value="36"></div>
+          <div class="form-field"><label>Mobile</label><input type="tel" placeholder="+91"></div>
+        </div>
+        <div class="form-field"><label>Village</label><select><option>Dahanu</option></select></div>
+        <div class="form-field"><label>Household ID</label><input value="HH-DH-091"></div>
+        <div class="s-section">Obstetric history</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="form-field"><label>Gravida</label><input type="number" value="3"></div>
+          <div class="form-field"><label>Para</label><input type="number" value="2"></div>
+        </div>
+        <div class="form-field"><label>LMP date</label><input type="date" value="2026-03-01"></div>
+        <div class="s-card" style="background:#EAF3DE;border-color:#C0DD97;margin-bottom:10px">
+          <div style="font-size:11px;font-weight:500;color:#27500A">EDD (auto-calculated)</div>
+          <div style="font-size:16px;font-weight:500;color:#3B6D11;margin-top:3px">6 December 2026</div>
+        </div>
+        <div class="s-section">Clinical parameters</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="form-field"><label>Weight (kg)</label><input type="number" value="52"></div>
+          <div class="form-field"><label>Hb (g/dL)</label><input type="number" value="8.7" style="color:var(--amber)"></div>
+          <div class="form-field"><label>BP (mmHg)</label><input value="130/85"></div>
+          <div class="form-field"><label>Blood sugar</label><input type="number" placeholder="mg/dL"></div>
+        </div>
+        <div class="form-field"><label>Urine albumin</label><select><option>Nil</option></select></div>
+        <div style="background:#FAEEDA;border-radius:var(--rs);padding:8px 10px;font-size:11px;color:#854F0B;display:flex;gap:6px;margin:4px 0 2px">
+          <i class="ti ti-alert-triangle" style="font-size:14px;flex-shrink:0" aria-hidden="true"></i>
+          <span><b>Moderate risk flagged</b> — Hb 8.7 g/dL (7–10 range). Supervisor will be notified on sync.</span>
+        </div>
+        <button class="btn-full"><i class="ti ti-device-floppy" aria-hidden="true"></i> Save offline</button>
+        <button class="btn-outline">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-label">Growth monitoring · ANC visit recording</div>
+
+<div class="phones-row">
+
+  <!-- PHONE 3: GROWTH MONITORING -->
+  <div class="phone">
+    <div class="phone-inner">
+      <div class="status-bar"><span>11:05</span><span><i class="ti ti-wifi" style="font-size:12px"></i> Online</span></div>
+      <div class="top-bar">
+        <i class="ti ti-arrow-left top-bar-back" aria-hidden="true"></i>
+        <div class="top-bar-title">Growth monitoring</div>
+        <i class="ti ti-dots-vertical top-bar-icon"></i>
+      </div>
+      <div class="screen" style="flex:1;overflow-y:auto">
+        <div style="padding:12px 14px 0">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:var(--gd)">AH</div>
+            <div><div style="font-size:14px;font-weight:500">Arjun Hore</div><div style="font-size:11px;color:var(--color-text-secondary)">2y 3m · Male · Dahanu · CH-2024-1042</div></div>
+          </div>
+          <div style="background:#FCEBEB;border-radius:var(--rs);padding:8px 10px;margin-bottom:12px;display:flex;gap:6px">
+            <i class="ti ti-alert-triangle" style="color:var(--red);font-size:15px;flex-shrink:0" aria-hidden="true"></i>
+            <div><div style="font-size:11px;font-weight:500;color:#A32D2D">SAM — previous MUAC 10.2 cm</div><div style="font-size:10px;color:#793737;margin-top:1px">Wt: 7.8 kg · Ht: 80 cm · W/A Z: –3.4</div></div>
+          </div>
+        </div>
+        <div class="nav-tabs">
+          <div class="nav-tab active">Measurements</div>
+          <div class="nav-tab">Feeding</div>
+          <div class="nav-tab">History</div>
+        </div>
+        <div class="s-pad" style="padding-top:4px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div class="form-field"><label>Weight (kg)</label><input type="number" placeholder="0.0"></div>
+            <div class="form-field"><label>Height (cm)</label><input type="number" placeholder="0.0"></div>
+          </div>
+          <div class="form-field"><label>MUAC (cm)</label><input type="number" placeholder="0.0"></div>
+          <div class="s-section" style="margin-top:6px">MUAC classification guide</div>
+          <div class="muac-bar">
+            <div class="muac-seg" style="flex:2;background:var(--red)">SAM &lt;11.5</div>
+            <div class="muac-seg" style="flex:1;background:var(--amber)">MAM</div>
+            <div class="muac-seg" style="flex:2;background:var(--g)">Normal ≥12.5</div>
+          </div>
+          <div class="form-field"><label>Oedema</label><select><option>No</option><option>Yes — bilateral pitting</option></select></div>
+          <div class="form-field"><label>Complementary feeding</label><select><option>— Select —</option><option>Adequate (3+ meals/day)</option><option>Inadequate</option><option>None</option></select></div>
+          <div class="form-field"><label>Immunisation status</label><select><option>Complete for age</option><option>Incomplete</option></select></div>
+          <div class="form-field"><label>Remarks</label><textarea placeholder="Observations…"></textarea></div>
+          <button class="btn-full"><i class="ti ti-check" aria-hidden="true"></i> Save & classify</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHONE 4: ANC VISIT FORM -->
+  <div class="phone">
+    <div class="phone-inner">
+      <div class="status-bar"><span>14:30</span><span><i class="ti ti-wifi" style="font-size:12px"></i> Online</span></div>
+      <div class="top-bar">
+        <i class="ti ti-arrow-left top-bar-back" aria-hidden="true"></i>
+        <div class="top-bar-title">ANC visit — visit 3</div>
+      </div>
+      <div class="screen" style="flex:1;overflow-y:auto">
+        <div style="padding:12px 14px 0">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:38px;height:38px;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--gd)">SB</div>
+            <div><div style="font-size:14px;font-weight:500">Sunita Bhoir</div><div style="font-size:11px;color:var(--color-text-secondary)">24y · ANC-2026-0341 · EDD: 17 Sep 2026</div></div>
+            <span class="badge b-red">High risk</span>
+          </div>
+        </div>
+        <div class="nav-tabs">
+          <div class="nav-tab active">Vitals</div>
+          <div class="nav-tab">Symptoms</div>
+          <div class="nav-tab">Counsel</div>
+        </div>
+        <div class="s-pad" style="padding-top:4px">
+          <div class="form-field"><label>Visit date</label><input type="date" value="2026-06-26"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div class="form-field"><label>Weight (kg)</label><input type="number" placeholder="kg"></div>
+            <div class="form-field"><label>Hb (g/dL)</label><input type="number" placeholder="g/dL"></div>
+            <div class="form-field"><label>BP (mmHg)</label><input placeholder="120/80"></div>
+            <div class="form-field"><label>Blood sugar</label><input type="number" placeholder="mg/dL"></div>
+          </div>
+          <div class="form-field"><label>Urine albumin</label><select><option>Nil</option><option>Trace</option><option>1+</option><option>2+</option></select></div>
+          <div class="form-field"><label>Foetal movement</label><select><option>Normal</option><option>Reduced</option><option>Absent</option></select></div>
+          <div class="s-section">Vaccinations given this visit</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+            <label style="display:flex;align-items:center;gap:4px;font-size:12px"><input type="checkbox"> TT1</label>
+            <label style="display:flex;align-items:center;gap:4px;font-size:12px"><input type="checkbox" checked> TT2</label>
+            <label style="display:flex;align-items:center;gap:4px;font-size:12px"><input type="checkbox"> IFA</label>
+          </div>
+          <div class="form-field"><label>Danger signs observed</label><select><option>None</option><option>Vaginal bleeding</option><option>Severe headache</option><option>Blurred vision</option><option>Fits / convulsions</option></select></div>
+          <div class="form-field"><label>Remarks</label><textarea placeholder="Clinical notes…"></textarea></div>
+          <button class="btn-full"><i class="ti ti-device-floppy" aria-hidden="true"></i> Submit visit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-label">Beneficiary search · Alerts & notifications</div>
+
+<div class="phones-row">
+
+  <!-- PHONE 5: SEARCH -->
+  <div class="phone">
+    <div class="phone-inner">
+      <div class="status-bar"><span>15:10</span><span><i class="ti ti-wifi" style="font-size:12px"></i> Online</span></div>
+      <div class="top-bar">
+        <i class="ti ti-arrow-left top-bar-back" aria-hidden="true"></i>
+        <div class="top-bar-title">Families</div>
+        <i class="ti ti-adjustments-horizontal top-bar-icon"></i>
+      </div>
+      <div class="screen" style="flex:1;overflow-y:auto">
+        <div style="padding:10px 12px 6px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)">
+          <div style="display:flex;align-items:center;gap:8px;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--rm);padding:7px 12px">
+            <i class="ti ti-search" style="color:var(--color-text-secondary);font-size:16px" aria-hidden="true"></i>
+            <span style="font-size:13px;color:var(--color-text-secondary)">Search name, ID, village…</span>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:2px">
+            <span class="badge b-green" style="white-space:nowrap">All (342)</span>
+            <span class="badge b-gray" style="white-space:nowrap">Pregnant (342)</span>
+            <span class="badge b-gray" style="white-space:nowrap">Children</span>
+            <span class="badge b-gray" style="white-space:nowrap">Newborn</span>
+          </div>
+        </div>
+        <div>
+          <div class="list-item">
+            <div class="list-avatar">SB</div>
+            <div class="list-main">
+              <div class="list-name">Sunita Bhoir <span class="dot dot-red" style="margin-left:4px"></span></div>
+              <div class="list-sub">ANC-2026-0341 · Jawhar · 24y · EDD Sep 2026</div>
+            </div>
+            <div class="list-right"><span class="badge b-red">High risk</span></div>
+          </div>
+          <div class="list-item">
+            <div class="list-avatar">RW</div>
+            <div class="list-main">
+              <div class="list-name">Rekha Warli</div>
+              <div class="list-sub">ANC-2026-0340 · Mokhada · 17y · EDD Oct 2026</div>
+            </div>
+            <div class="list-right"><span class="badge b-red">High risk</span></div>
+          </div>
+          <div class="list-item">
+            <div class="list-avatar">CT</div>
+            <div class="list-main">
+              <div class="list-name">Champa Tare</div>
+              <div class="list-sub">ANC-2026-0339 · Vikramgad · 30y</div>
+            </div>
+            <div class="list-right"><span class="badge b-amber">Moderate</span></div>
+          </div>
+          <div class="list-item">
+            <div class="list-avatar">LM</div>
+            <div class="list-main">
+              <div class="list-name">Lata Mahale</div>
+              <div class="list-sub">ANC-2026-0338 · Talasari · 28y</div>
+            </div>
+            <div class="list-right"><span class="badge b-green">Normal</span></div>
+          </div>
+          <div class="list-item">
+            <div class="list-avatar">MK</div>
+            <div class="list-main">
+              <div class="list-name">Manda Kadu</div>
+              <div class="list-sub">ANC-2026-0337 · Jawhar · 22y</div>
+            </div>
+            <div class="list-right"><span class="badge b-green">Normal</span></div>
+          </div>
+          <div class="list-item">
+            <div class="list-avatar" style="background:#FAEEDA;color:#854F0B">AH</div>
+            <div class="list-main">
+              <div class="list-name">Arjun Hore (child)</div>
+              <div class="list-sub">CH-2024-1042 · Dahanu · 2y 3m</div>
+            </div>
+            <div class="list-right"><span class="badge b-red">SAM</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="bnav-item"><i class="ti ti-home" aria-hidden="true"></i>Home</div>
+        <div class="bnav-item"><i class="ti ti-calendar" aria-hidden="true"></i>Visits</div>
+        <div class="bnav-item active"><i class="ti ti-users" aria-hidden="true"></i>Families</div>
+        <div class="bnav-item"><i class="ti ti-bell" aria-hidden="true"></i>Alerts</div>
+        <div class="bnav-item"><i class="ti ti-user-circle" aria-hidden="true"></i>Profile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHONE 6: ALERTS -->
+  <div class="phone">
+    <div class="phone-inner">
+      <div class="status-bar"><span>15:45</span><span><i class="ti ti-wifi" style="font-size:12px"></i> Online</span></div>
+      <div class="top-bar">
+        <div class="top-bar-title">Alerts & notifications</div>
+        <i class="ti ti-checks top-bar-icon" aria-label="Mark all read"></i>
+      </div>
+      <div class="screen" style="flex:1;overflow-y:auto">
+        <div style="padding:8px 14px 4px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em">Today — 4 unread</div>
+        <div class="list-item" style="background:#FCEBEB">
+          <div style="width:36px;height:36px;border-radius:50%;background:#F7C1C1;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-heart-rate-monitor" style="color:var(--red);font-size:18px" aria-hidden="true"></i></div>
+          <div class="list-main">
+            <div class="list-name" style="color:#A32D2D">High risk — Sunita Bhoir</div>
+            <div class="list-sub" style="color:#793737">Hb dropped to 5.8 g/dL. Visit required urgently.</div>
+            <div class="list-sub" style="margin-top:3px">9:02 AM · Auto-generated</div>
+          </div>
+        </div>
+        <div class="list-item" style="background:#FCEBEB">
+          <div style="width:36px;height:36px;border-radius:50%;background:#F7C1C1;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-baby-carriage" style="color:var(--red);font-size:18px" aria-hidden="true"></i></div>
+          <div class="list-main">
+            <div class="list-name" style="color:#A32D2D">LBW newborn — Baby Gavit</div>
+            <div class="list-sub" style="color:#793737">Birth weight 1,980g. Day 3 visit pending.</div>
+            <div class="list-sub" style="margin-top:3px">8:14 AM · System</div>
+          </div>
+        </div>
+        <div class="list-item" style="background:#FAEEDA">
+          <div style="width:36px;height:36px;border-radius:50%;background:#FAC775;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-clock" style="color:#854F0B;font-size:18px" aria-hidden="true"></i></div>
+          <div class="list-main">
+            <div class="list-name" style="color:#854F0B">Overdue visit — Manda Kadu</div>
+            <div class="list-sub" style="color:#633806">ANC visit 2 overdue by 3 days.</div>
+            <div class="list-sub" style="margin-top:3px">7:00 AM · System</div>
+          </div>
+        </div>
+        <div style="padding:8px 14px 4px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em">Yesterday</div>
+        <div class="list-item">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-check" style="color:var(--g);font-size:18px" aria-hidden="true"></i></div>
+          <div class="list-main">
+            <div class="list-name">Sync completed</div>
+            <div class="list-sub">18 records uploaded successfully.</div>
+            <div class="list-sub" style="margin-top:3px">Yesterday 6:14 PM</div>
+          </div>
+        </div>
+        <div class="list-item">
+          <div style="width:36px;height:36px;border-radius:50%;background:#E6F1FB;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-message" style="color:var(--blue);font-size:18px" aria-hidden="true"></i></div>
+          <div class="list-main">
+            <div class="list-name">Supervisor message</div>
+            <div class="list-sub">Please complete Arjun Hore's growth entry today. — Priya N.</div>
+            <div class="list-sub" style="margin-top:3px">Yesterday 4:32 PM</div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="bnav-item"><i class="ti ti-home" aria-hidden="true"></i>Home</div>
+        <div class="bnav-item"><i class="ti ti-calendar" aria-hidden="true"></i>Visits</div>
+        <div class="bnav-item"><i class="ti ti-users" aria-hidden="true"></i>Families</div>
+        <div class="bnav-item active" style="position:relative"><i class="ti ti-bell" aria-hidden="true"></i>Alerts<span style="position:absolute;top:6px;right:22px;background:var(--red);color:#fff;width:14px;height:14px;border-radius:50%;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:500">4</span></div>
+        <div class="bnav-item"><i class="ti ti-user-circle" aria-hidden="true"></i>Profile</div>
+      </div>
+    </div>
+  </div>
+
+</div>
